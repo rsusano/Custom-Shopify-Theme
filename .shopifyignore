@@ -1,0 +1,4 @@
+# Ignore settings data to prevent overwriting customizer changes
+# IMPORTANT: These files contain your customizer settings and template configurations
+config/settings_data.json
+templates/*

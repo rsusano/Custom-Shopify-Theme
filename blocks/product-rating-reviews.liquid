@@ -1,0 +1,244 @@
+{%- comment -%}
+  Product Rating & Reviews Block
+  Displays star rating with review count
+{%- endcomment -%}
+
+<div class="product-rating-reviews {{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  <div class="product-rating-reviews__stars">
+    {%- assign full_stars = block.settings.rating | floor -%}
+    {%- for i in (1..5) -%}
+      {%- if i <= full_stars -%}
+        <span class="star star--filled">★</span>
+      {%- else -%}
+        <span class="star star--empty">☆</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <span class="product-rating-reviews__text">
+    <span class="product-rating-reviews__label">{{ block.settings.rating_label }}</span>
+    <span class="product-rating-reviews__score">{{ block.settings.rating }}</span>
+    <span class="product-rating-reviews__descriptor">{{ block.settings.rating_descriptor }}</span>
+    {%- if block.settings.show_review_count -%}
+      <a href="{{ block.settings.reviews_link }}" class="product-rating-reviews__count">{{ block.settings.review_count }}</a>
+    {%- endif -%}
+  </span>
+</div>
+
+<style>
+  .product-rating-reviews {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+  }
+
+  .product-rating-reviews.align-left {
+    justify-content: flex-start;
+  }
+
+  .product-rating-reviews.align-center {
+    justify-content: center;
+  }
+
+  .product-rating-reviews.align-right {
+    justify-content: flex-end;
+  }
+
+  .product-rating-reviews__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .product-rating-reviews__stars .star {
+    font-size: {{ block.settings.star_size }}px;
+    line-height: 1;
+  }
+
+  .product-rating-reviews__stars .star--filled {
+    color: {{ block.settings.star_color }};
+  }
+
+  .product-rating-reviews__stars .star--half {
+    color: {{ block.settings.star_color }};
+    position: relative;
+  }
+
+  .product-rating-reviews__stars .star--empty {
+    color: {{ block.settings.star_empty_color }};
+  }
+
+  .product-rating-reviews__text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: {{ block.settings.text_size }}px;
+    color: {{ block.settings.text_color }};
+  }
+
+  .product-rating-reviews__label {
+    color: {{ block.settings.label_color }};
+  }
+
+  .product-rating-reviews__score {
+    font-weight: 600;
+  }
+
+  .product-rating-reviews__count {
+    color: {{ block.settings.link_color }};
+    text-decoration: underline;
+  }
+
+  .product-rating-reviews__count:hover {
+    text-decoration: none;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Rating & Reviews",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Rating"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "Rating Score",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 4.9
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Label Before Rating",
+      "default": "Rated"
+    },
+    {
+      "type": "text",
+      "id": "rating_descriptor",
+      "label": "Rating Descriptor",
+      "default": "Excellent"
+    },
+    {
+      "type": "header",
+      "content": "Reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_review_count",
+      "label": "Show Review Count",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count Text",
+      "default": "75,512 Reviews"
+    },
+    {
+      "type": "url",
+      "id": "reviews_link",
+      "label": "Reviews Link"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "align-left", "label": "Left" },
+        { "value": "align-center", "label": "Center" },
+        { "value": "align-right", "label": "Right" }
+      ],
+      "default": "align-left"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "label": "Star Size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#00A67E"
+    },
+    {
+      "type": "color",
+      "id": "star_empty_color",
+      "label": "Empty Star Color",
+      "default": "#E0E0E0"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#0066CC"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rating & Reviews",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,280 @@
+{%- comment -%}
+  Product Delivery Estimate Block
+  Displays estimated delivery date with icon
+{%- endcomment -%}
+
+{%- liquid
+  assign delivery_days = block.settings.delivery_days
+  assign delivery_date = 'now' | date: '%s' | plus: delivery_days | times: 86400 | date: block.settings.date_format
+-%}
+
+<div 
+  class="product-delivery-estimate {{ block.settings.alignment }}"
+  style="
+    --delivery-bg-color: {{ block.settings.background_color }};
+    --delivery-text-color: {{ block.settings.text_color }};
+    --delivery-icon-color: {{ block.settings.icon_color }};
+    --delivery-highlight-color: {{ block.settings.highlight_color }};
+    --delivery-font-size: {{ block.settings.font_size }}px;
+    --delivery-font-size-mobile: {{ block.settings.font_size_mobile }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="product-delivery-estimate__content">
+    {%- if block.settings.show_icon -%}
+      <span class="product-delivery-estimate__icon">{{ block.settings.icon }}</span>
+    {%- endif -%}
+    <span class="product-delivery-estimate__text">
+      {{ block.settings.prefix_text }}
+      <span class="product-delivery-estimate__date">{{ delivery_date }}</span>
+    </span>
+  </div>
+</div>
+
+<style>
+  .product-delivery-estimate {
+    display: flex;
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+  }
+
+  .product-delivery-estimate.align-left {
+    justify-content: flex-start;
+  }
+
+  .product-delivery-estimate.align-center {
+    justify-content: center;
+  }
+
+  .product-delivery-estimate.align-right {
+    justify-content: flex-end;
+  }
+
+  .product-delivery-estimate__content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--delivery-bg-color);
+    color: var(--delivery-text-color);
+    padding: {{ block.settings.padding_vertical }}px {{ block.settings.padding_horizontal }}px;
+    border-radius: {{ block.settings.border_radius }}px;
+    font-size: var(--delivery-font-size);
+  }
+
+  .product-delivery-estimate__icon {
+    color: var(--delivery-icon-color);
+    font-size: 1.2em;
+  }
+
+  .product-delivery-estimate__text {
+    font-weight: {{ block.settings.font_weight }};
+  }
+
+  .product-delivery-estimate__date {
+    color: var(--delivery-highlight-color);
+    font-weight: 700;
+    text-decoration: {{ block.settings.date_decoration }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-delivery-estimate__content {
+      font-size: var(--delivery-font-size-mobile);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Delivery Estimate",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Delivery Settings"
+    },
+    {
+      "type": "text",
+      "id": "prefix_text",
+      "label": "Prefix Text",
+      "default": "Order now for delivery by :"
+    },
+    {
+      "type": "range",
+      "id": "delivery_days",
+      "label": "Delivery Days From Now",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "date_format",
+      "label": "Date Format",
+      "options": [
+        { "value": "%B %d", "label": "January 21" },
+        { "value": "%b %d", "label": "Jan 21" },
+        { "value": "%d %B", "label": "21 January" },
+        { "value": "%d %b", "label": "21 Jan" },
+        { "value": "%A, %B %d", "label": "Monday, January 21" },
+        { "value": "%a, %b %d", "label": "Mon, Jan 21" }
+      ],
+      "default": "%B %d"
+    },
+    {
+      "type": "header",
+      "content": "Icon"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icon (Emoji)",
+      "default": "🕐"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "align-left", "label": "Left" },
+        { "value": "align-center", "label": "Center" },
+        { "value": "align-right", "label": "Right" }
+      ],
+      "default": "align-left"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFF8E7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Date Color",
+      "default": "#006241"
+    },
+    {
+      "type": "select",
+      "id": "date_decoration",
+      "label": "Date Style",
+      "options": [
+        { "value": "none", "label": "Normal" },
+        { "value": "underline", "label": "Underlined" }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font Size (Mobile)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Vertical Padding",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal Padding",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Delivery Estimate",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,402 @@
+{%- comment -%}
+  Product Benefits Grid Block
+  Displays benefits with icons in a responsive grid
+{%- endcomment -%}
+
+<div 
+  class="product-benefits-grid" 
+  style="
+    --benefits-columns: {{ block.settings.columns }};
+    --benefits-columns-mobile: {{ block.settings.columns_mobile }};
+    --benefits-gap: {{ block.settings.gap }}px;
+    --benefits-gap-mobile: {{ block.settings.gap_mobile }}px;
+    --benefits-icon-size: {{ block.settings.icon_size }}px;
+    --benefits-icon-size-mobile: {{ block.settings.icon_size_mobile }}px;
+    --benefits-text-size: {{ block.settings.text_size }}px;
+    --benefits-text-size-mobile: {{ block.settings.text_size_mobile }}px;
+    --benefits-icon-color: {{ block.settings.icon_color }};
+    --benefits-text-color: {{ block.settings.text_color }};
+    --benefits-bg-color: {{ block.settings.background_color }};
+    --benefits-border-color: {{ block.settings.border_color }};
+    --benefits-padding: {{ block.settings.item_padding }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.benefit_1_text != blank -%}
+    <div class="product-benefits-grid__item">
+      <span class="product-benefits-grid__icon">{{ block.settings.benefit_1_icon }}</span>
+      <span class="product-benefits-grid__text">{{ block.settings.benefit_1_text }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.benefit_2_text != blank -%}
+    <div class="product-benefits-grid__item">
+      <span class="product-benefits-grid__icon">{{ block.settings.benefit_2_icon }}</span>
+      <span class="product-benefits-grid__text">{{ block.settings.benefit_2_text }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.benefit_3_text != blank -%}
+    <div class="product-benefits-grid__item">
+      <span class="product-benefits-grid__icon">{{ block.settings.benefit_3_icon }}</span>
+      <span class="product-benefits-grid__text">{{ block.settings.benefit_3_text }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.benefit_4_text != blank -%}
+    <div class="product-benefits-grid__item">
+      <span class="product-benefits-grid__icon">{{ block.settings.benefit_4_icon }}</span>
+      <span class="product-benefits-grid__text">{{ block.settings.benefit_4_text }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.benefit_5_text != blank -%}
+    <div class="product-benefits-grid__item">
+      <span class="product-benefits-grid__icon">{{ block.settings.benefit_5_icon }}</span>
+      <span class="product-benefits-grid__text">{{ block.settings.benefit_5_text }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.benefit_6_text != blank -%}
+    <div class="product-benefits-grid__item">
+      <span class="product-benefits-grid__icon">{{ block.settings.benefit_6_icon }}</span>
+      <span class="product-benefits-grid__text">{{ block.settings.benefit_6_text }}</span>
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+  .product-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--benefits-columns), 1fr);
+    gap: var(--benefits-gap);
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+  }
+
+  .product-benefits-grid__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--benefits-padding);
+    background-color: var(--benefits-bg-color);
+    border-radius: {{ block.settings.border_radius }}px;
+    {%- if block.settings.show_border -%}
+      border: 1px solid var(--benefits-border-color);
+    {%- endif -%}
+  }
+
+  .product-benefits-grid__icon {
+    font-size: var(--benefits-icon-size);
+    line-height: 1;
+    color: var(--benefits-icon-color);
+    flex-shrink: 0;
+  }
+
+  .product-benefits-grid__text {
+    font-size: var(--benefits-text-size);
+    font-weight: {{ block.settings.text_weight }};
+    color: var(--benefits-text-color);
+    line-height: 1.3;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-benefits-grid {
+      grid-template-columns: repeat(var(--benefits-columns-mobile), 1fr);
+      gap: var(--benefits-gap-mobile);
+    }
+
+    .product-benefits-grid__icon {
+      font-size: var(--benefits-icon-size-mobile);
+    }
+
+    .product-benefits-grid__text {
+      font-size: var(--benefits-text-size-mobile);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Benefits Grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Benefit 1"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1_icon",
+      "label": "Icon (Emoji)",
+      "default": "💚"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1_text",
+      "label": "Text",
+      "default": "Immune Support"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 2"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2_icon",
+      "label": "Icon (Emoji)",
+      "default": "💜"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2_text",
+      "label": "Text",
+      "default": "Anti-Inflammatory"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 3"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3_icon",
+      "label": "Icon (Emoji)",
+      "default": "🫁"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3_text",
+      "label": "Text",
+      "default": "Respiratory Relief"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 4"
+    },
+    {
+      "type": "text",
+      "id": "benefit_4_icon",
+      "label": "Icon (Emoji)",
+      "default": "🦠"
+    },
+    {
+      "type": "text",
+      "id": "benefit_4_text",
+      "label": "Text",
+      "default": "Gut Health"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 5"
+    },
+    {
+      "type": "text",
+      "id": "benefit_5_icon",
+      "label": "Icon (Emoji)",
+      "default": "⚡"
+    },
+    {
+      "type": "text",
+      "id": "benefit_5_text",
+      "label": "Text",
+      "default": "Energy Boost"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 6"
+    },
+    {
+      "type": "text",
+      "id": "benefit_6_icon",
+      "label": "Icon (Emoji)",
+      "default": "🛡️"
+    },
+    {
+      "type": "text",
+      "id": "benefit_6_text",
+      "label": "Text",
+      "default": "Antiviral Defense"
+    },
+    {
+      "type": "header",
+      "content": "━━━ Desktop Layout ━━━"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap Between Items",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "━━━ Mobile Layout ━━━"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (Mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap Between Items (Mobile)",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "Icon Size (Mobile)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "Text Size (Mobile)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "text_weight",
+      "label": "Text Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Item Background",
+      "default": "transparent"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show Border",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#E0E0E0"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_padding",
+      "label": "Item Padding",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits Grid",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

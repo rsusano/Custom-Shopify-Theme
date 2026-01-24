@@ -1,0 +1,268 @@
+{%- comment -%}
+  Product Sale Badge Block
+  Displays a promotional sale badge with customizable text and savings
+{%- endcomment -%}
+
+{%- liquid
+  assign current_price = closest.product.selected_or_first_available_variant.price
+  assign compare_price = closest.product.selected_or_first_available_variant.compare_at_price
+  assign savings = 0
+  assign savings_percent = 0
+
+  if compare_price and compare_price > current_price
+    assign savings = compare_price | minus: current_price
+    assign savings_percent = savings | times: 100.0 | divided_by: compare_price | round
+  endif
+-%}
+
+<div 
+  class="product-sale-badge {{ block.settings.alignment }}"
+  style="
+    --badge-bg-color: {{ block.settings.background_color }};
+    --badge-text-color: {{ block.settings.text_color }};
+    --badge-border-radius: {{ block.settings.border_radius }}px;
+    --badge-font-size: {{ block.settings.font_size }}px;
+    --badge-font-size-mobile: {{ block.settings.font_size_mobile }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <span class="product-sale-badge__content">
+    {%- if block.settings.show_icon -%}
+      <span class="product-sale-badge__icon">{{ block.settings.icon }}</span>
+    {%- endif -%}
+    <span class="product-sale-badge__text">
+      {{ block.settings.badge_text }}
+      {%- if block.settings.show_savings and savings > 0 -%}
+        <span class="product-sale-badge__savings">
+          {%- if block.settings.savings_type == 'amount' -%}
+            {{ savings | money }}
+          {%- else -%}
+            {{ savings_percent }}%
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    </span>
+  </span>
+</div>
+
+<style>
+  .product-sale-badge {
+    display: flex;
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+  }
+
+  .product-sale-badge.align-left {
+    justify-content: flex-start;
+  }
+
+  .product-sale-badge.align-center {
+    justify-content: center;
+  }
+
+  .product-sale-badge.align-right {
+    justify-content: flex-end;
+  }
+
+  .product-sale-badge__content {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--badge-bg-color);
+    color: var(--badge-text-color);
+    padding: {{ block.settings.padding_vertical }}px {{ block.settings.padding_horizontal }}px;
+    border-radius: var(--badge-border-radius);
+    font-size: var(--badge-font-size);
+    font-weight: {{ block.settings.font_weight }};
+    line-height: 1.2;
+  }
+
+  .product-sale-badge__icon {
+    font-size: 1.1em;
+  }
+
+  .product-sale-badge__text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .product-sale-badge__savings {
+    font-weight: 700;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-sale-badge__content {
+      font-size: var(--badge-font-size-mobile);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Sale Badge",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Badge Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "New Year Deal - Save"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icon (Emoji)",
+      "default": "🔥"
+    },
+    {
+      "type": "header",
+      "content": "Savings Display"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "Show Savings Amount",
+      "default": true,
+      "info": "Automatically calculated from product prices"
+    },
+    {
+      "type": "select",
+      "id": "savings_type",
+      "label": "Savings Format",
+      "options": [
+        { "value": "amount", "label": "Money Amount" },
+        { "value": "percent", "label": "Percentage" }
+      ],
+      "default": "amount"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "align-left", "label": "Left" },
+        { "value": "align-center", "label": "Center" },
+        { "value": "align-right", "label": "Right" }
+      ],
+      "default": "align-left"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#006241"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font Size (Mobile)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Vertical Padding",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal Padding",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sale Badge",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

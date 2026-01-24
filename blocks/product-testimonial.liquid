@@ -1,0 +1,213 @@
+{%- comment -%}
+  Product Testimonial Block
+  Displays a customer testimonial/statistic line
+{%- endcomment -%}
+
+<div 
+  class="product-testimonial {{ block.settings.alignment }}"
+  style="
+    --testimonial-font-size: {{ block.settings.font_size }}px;
+    --testimonial-font-size-mobile: {{ block.settings.font_size_mobile }}px;
+    --testimonial-text-color: {{ block.settings.text_color }};
+    --testimonial-highlight-color: {{ block.settings.highlight_color }};
+  "
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.show_icon -%}
+    <span class="product-testimonial__icon">{{ block.settings.icon }}</span>
+  {%- endif -%}
+  <p class="product-testimonial__text">
+    {%- if block.settings.highlight_text != blank -%}
+      <span class="product-testimonial__highlight">{{ block.settings.highlight_text }}</span>
+    {%- endif -%}
+    {{ block.settings.testimonial_text }}
+  </p>
+</div>
+
+<style>
+  .product-testimonial {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+  }
+
+  .product-testimonial.align-left {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .product-testimonial.align-center {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .product-testimonial.align-right {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .product-testimonial__icon {
+    font-size: calc(var(--testimonial-font-size) * 1.2);
+    line-height: 1;
+  }
+
+  .product-testimonial__text {
+    margin: 0;
+    font-size: var(--testimonial-font-size);
+    font-weight: {{ block.settings.font_weight }};
+    font-style: {{ block.settings.font_style }};
+    color: var(--testimonial-text-color);
+    line-height: 1.4;
+  }
+
+  .product-testimonial__highlight {
+    color: var(--testimonial-highlight-color);
+    font-weight: 700;
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-testimonial__text {
+      font-size: var(--testimonial-font-size-mobile);
+    }
+
+    .product-testimonial__icon {
+      font-size: calc(var(--testimonial-font-size-mobile) * 1.2);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonial/Stat",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "highlight_text",
+      "label": "Highlighted Text",
+      "default": "93% of customers report:",
+      "info": "This text will be bold and highlighted"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_text",
+      "label": "Main Text",
+      "default": "Better sleep & recovery within two weeks"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show Icon",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icon (Emoji)",
+      "default": "✓"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "align-left", "label": "Left" },
+        { "value": "align-center", "label": "Center" },
+        { "value": "align-right", "label": "Right" }
+      ],
+      "default": "align-left"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font Size (Mobile)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "font_style",
+      "label": "Font Style",
+      "options": [
+        { "value": "normal", "label": "Normal" },
+        { "value": "italic", "label": "Italic" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight Color",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial/Stat",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

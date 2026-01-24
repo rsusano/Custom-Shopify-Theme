@@ -1,0 +1,505 @@
+<script src="{{ 'icon-marquee.js' | asset_url }}" defer></script>
+
+<div
+  class="icon-marquee-section"
+  style="
+    --marquee-bg-color: {{ section.settings.background_color }};
+    --marquee-text-color: {{ section.settings.text_color }};
+    --marquee-icon-color: {{ section.settings.icon_color }};
+    --marquee-font-size: {{ section.settings.font_size }}px;
+    --marquee-icon-size: {{ section.settings.icon_size }}px;
+    --marquee-item-gap: {{ section.settings.item_gap }}px;
+    --marquee-icon-gap: {{ section.settings.icon_text_gap }}px;
+    --marquee-padding-top: {{ section.settings.padding_top }}px;
+    --marquee-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --marquee-font-size-mobile: {{ section.settings.mobile_font_size }}px;
+    --marquee-icon-size-mobile: {{ section.settings.mobile_icon_size }}px;
+    --marquee-item-gap-mobile: {{ section.settings.mobile_item_gap }}px;
+    --marquee-icon-gap-mobile: {{ section.settings.mobile_icon_text_gap }}px;
+    --marquee-padding-top-mobile: {{ section.settings.mobile_padding_top }}px;
+    --marquee-padding-bottom-mobile: {{ section.settings.mobile_padding_bottom }}px;
+    --marquee-separator-color: {{ section.settings.separator_color }};
+  "
+>
+  <icon-marquee-component
+    class="icon-marquee"
+    data-speed="{{ section.settings.scroll_speed }}"
+    data-direction="{{ section.settings.scroll_direction }}"
+    data-pause-hover="{{ section.settings.pause_on_hover }}"
+  >
+    <div class="icon-marquee__wrapper">
+      <div class="icon-marquee__content">
+        {%- for block in section.blocks -%}
+          <div class="icon-marquee__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <span class="icon-marquee__icon">{{ block.settings.icon }}</span>
+            {%- endif -%}
+            {%- if block.settings.image != blank -%}
+              <img 
+                src="{{ block.settings.image | image_url: width: 64 }}" 
+                alt="{{ block.settings.text }}"
+                class="icon-marquee__image"
+                width="32"
+                height="32"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="icon-marquee__text">{{ block.settings.text }}</span>
+            {%- if section.settings.show_separator and forloop.last == false -%}
+              <span class="icon-marquee__separator">{{ section.settings.separator_style }}</span>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </icon-marquee-component>
+</div>
+
+{% stylesheet %}
+  .icon-marquee-section {
+    background-color: var(--marquee-bg-color);
+    color: var(--marquee-text-color);
+    padding-block-start: var(--marquee-padding-top);
+    padding-block-end: var(--marquee-padding-bottom);
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .icon-marquee {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .icon-marquee__wrapper {
+    display: flex;
+    width: max-content;
+    animation: icon-marquee-scroll var(--marquee-duration, 20s) linear infinite;
+    animation-direction: var(--marquee-direction, normal);
+  }
+
+  .icon-marquee__content {
+    display: flex;
+    align-items: center;
+    gap: var(--marquee-item-gap);
+    padding-right: var(--marquee-item-gap);
+  }
+
+  .icon-marquee__item {
+    display: flex;
+    align-items: center;
+    gap: var(--marquee-icon-gap);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .icon-marquee__icon {
+    font-size: var(--marquee-icon-size);
+    line-height: 1;
+    color: var(--marquee-icon-color);
+  }
+
+  .icon-marquee__image {
+    width: var(--marquee-icon-size);
+    height: var(--marquee-icon-size);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .icon-marquee__text {
+    font-size: var(--marquee-font-size);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--marquee-text-color);
+  }
+
+  .icon-marquee__separator {
+    color: var(--marquee-separator-color, var(--marquee-text-color));
+    opacity: 0.5;
+    font-size: var(--marquee-font-size);
+    margin-left: calc(var(--marquee-item-gap) / 2);
+  }
+
+  @keyframes icon-marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Pause on hover */
+  .icon-marquee:hover .icon-marquee__wrapper {
+    animation-play-state: var(--pause-state, running);
+  }
+
+  /* Mobile Responsive Styles */
+  @media screen and (max-width: 749px) {
+    .icon-marquee-section {
+      padding-block-start: var(--marquee-padding-top-mobile);
+      padding-block-end: var(--marquee-padding-bottom-mobile);
+    }
+
+    .icon-marquee__content {
+      gap: var(--marquee-item-gap-mobile);
+      padding-right: var(--marquee-item-gap-mobile);
+    }
+
+    .icon-marquee__item {
+      gap: var(--marquee-icon-gap-mobile);
+    }
+
+    .icon-marquee__icon {
+      font-size: var(--marquee-icon-size-mobile);
+    }
+
+    .icon-marquee__image {
+      width: var(--marquee-icon-size-mobile);
+      height: var(--marquee-icon-size-mobile);
+    }
+
+    .icon-marquee__text {
+      font-size: var(--marquee-font-size-mobile);
+    }
+
+    .icon-marquee__separator {
+      font-size: var(--marquee-font-size-mobile);
+      margin-left: calc(var(--marquee-item-gap-mobile) / 2);
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .icon-marquee__wrapper {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Icon Marquee",
+  "tag": "section",
+  "class": "icon-marquee-section-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Scroll Settings"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Scroll Speed",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "info": "Higher = faster"
+    },
+    {
+      "type": "select",
+      "id": "scroll_direction",
+      "label": "Scroll Direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Separator"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator",
+      "label": "Show Separator Between Items",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "separator_style",
+      "label": "Separator Style",
+      "options": [
+        {
+          "value": "•",
+          "label": "Dot (•)"
+        },
+        {
+          "value": "|",
+          "label": "Pipe (|)"
+        },
+        {
+          "value": "/",
+          "label": "Slash (/)"
+        },
+        {
+          "value": "—",
+          "label": "Dash (—)"
+        },
+        {
+          "value": "✦",
+          "label": "Star (✦)"
+        }
+      ],
+      "default": "•"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#333333",
+      "info": "Only affects emoji/text icons, not images"
+    },
+    {
+      "type": "header",
+      "content": "━━━ Desktop Settings ━━━"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Text Size",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "Gap Between Items",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_text_gap",
+      "label": "Gap Between Icon & Text",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "━━━ Mobile Settings ━━━"
+    },
+    {
+      "type": "range",
+      "id": "mobile_font_size",
+      "label": "Mobile Text Size",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_icon_size",
+      "label": "Mobile Icon Size",
+      "min": 10,
+      "max": 36,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_item_gap",
+      "label": "Mobile Gap Between Items",
+      "min": 12,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_icon_text_gap",
+      "label": "Mobile Gap Between Icon & Text",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Top Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Bottom Padding",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Marquee Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (Emoji)",
+          "default": "⭐",
+          "info": "Use an emoji or leave blank"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Icon Image",
+          "info": "Optional: Use an image instead of emoji"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Feature"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon Marquee",
+      "category": "Promotional",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "🦠",
+            "text": "Gut Health"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "⚡",
+            "text": "Energy Boost"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "🫁",
+            "text": "Respiratory Relief"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "🛡️",
+            "text": "Antiviral Defense"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "💮",
+            "text": "Immune Support"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "🍃",
+            "text": "Anti-Inflammatory"
+          }
+        }
+      ],
+      "settings": {
+        "background_color": "#f5f5f5",
+        "text_color": "#333333",
+        "scroll_speed": 30
+      }
+    }
+  ]
+}
+{% endschema %}
