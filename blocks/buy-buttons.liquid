@@ -21,18 +21,14 @@
   if inventory_managed
     if inventory_quantity <= 0 and inventory_policy == 'deny' or quantity_rule_soldout
       assign can_add_to_cart = false
-      assign add_to_cart_text = 'products.product.sold_out' | t
     else
       assign can_add_to_cart = true
-      assign add_to_cart_text = 'products.product.add_to_cart' | t
     endif
   else
     if closest.product.selected_or_first_available_variant != null
       assign can_add_to_cart = true
-      assign add_to_cart_text = 'products.product.add_to_cart' | t
     else
       assign can_add_to_cart = false
-      assign add_to_cart_text = 'products.product.unavailable' | t
     endif
   endif
 %}
@@ -132,8 +128,7 @@
           {% content_for 'block',
             type: 'add-to-cart',
             id: 'add-to-cart',
-            can_add_to_cart: can_add_to_cart,
-            add_to_cart_text: add_to_cart_text
+            can_add_to_cart: can_add_to_cart
           %}
 
           {% content_for 'block',
@@ -297,7 +292,7 @@
     flex-basis: 51%; /* Force the buttons to be on separate rows */
   }
 
-  .product-form-buttons button {
+  .product-form-buttons button:not(.enhanced-add-to-cart) {
     width: 100%;
     padding-inline: var(--padding-4xl);
     padding-block: var(--padding-lg);
@@ -577,10 +572,7 @@
         },
         "add-to-cart": {
           "type": "add-to-cart",
-          "static": true,
-          "settings": {
-            "style_class": "button-secondary"
-          }
+          "static": true
         },
         "accelerated-checkout": {
           "type": "accelerated-checkout",

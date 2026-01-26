@@ -122,9 +122,11 @@ class BundleOffersComponent extends HTMLElement {
 
         try {
           // Show loading state
-          const originalText = addToCartButton.textContent;
           addToCartButton.disabled = true;
-          addToCartButton.textContent = 'Adding to cart...';
+          addToCartButton.classList.add('loading');
+          
+          // Store the original button HTML (not just text)
+          const originalHTML = addToCartButton.innerHTML;
 
           // Add items to cart via AJAX
           const response = await fetch('/cart/add.js', {
@@ -141,9 +143,15 @@ class BundleOffersComponent extends HTMLElement {
           if (response.ok) {
             console.log('Bundle Offers: Items added successfully, triggering cart update...');
             
-            // Reset button
-            addToCartButton.disabled = false;
-            addToCartButton.textContent = originalText;
+            // Show success state briefly
+            addToCartButton.classList.add('atc-added');
+            addToCartButton.classList.remove('loading');
+            
+            // Reset button after animation
+            setTimeout(() => {
+              addToCartButton.classList.remove('atc-added');
+              addToCartButton.disabled = false;
+            }, 2000);
             
             // Dispatch the theme's cart update event (CartAddEvent) that triggers cart drawer
             // Event name is 'cart:update' as defined in ThemeEvents.cartUpdate
@@ -207,14 +215,14 @@ class BundleOffersComponent extends HTMLElement {
 
           } else {
             console.error('Bundle Offers: Failed to add to cart', result);
+            addToCartButton.classList.remove('loading');
             addToCartButton.disabled = false;
-            addToCartButton.textContent = originalText;
             alert('Failed to add items to cart. Please try again.');
           }
         } catch (error) {
           console.error('Bundle Offers: Error adding to cart:', error);
+          addToCartButton.classList.remove('loading');
           addToCartButton.disabled = false;
-          addToCartButton.textContent = originalText;
           alert('Error adding items to cart. Please try again.');
         }
       }, true); // Use capture phase to intercept before other handlers
@@ -308,22 +316,44 @@ class BundleOffersComponent extends HTMLElement {
       const buttons = document.querySelectorAll(selector);
       buttons.forEach(button => {
         if (button && !button.closest('.shopify-payment-button')) {
-          // Store original text
-          if (!button.dataset.originalText) {
-            button.dataset.originalText = button.textContent.trim();
-          }
+          // Check if this is an enhanced add-to-cart button
+          const priceElement = button.querySelector('[data-enhanced-atc-price]');
+          const comparePriceElement = button.querySelector('[data-enhanced-atc-compare-price]');
           
-          // Find the text element inside the button
-          const textElement = button.querySelector('span') || 
-                             button.querySelector('.button-label') || 
-                             button;
-          
-          if (textElement) {
-            let buttonText = `Add to cart - ${formattedPrice}`;
-            if (hasFreeGift) {
-              buttonText += ' + FREE Gift';
+          if (priceElement) {
+            // Enhanced button - just update the price element
+            priceElement.textContent = formattedPrice;
+            console.log('[BundleOffers] Updated enhanced button price to:', formattedPrice);
+            
+            // Update compare-at price if it exists
+            if (comparePriceElement) {
+              const radio = this.selectedBundle;
+              const comparePrice = parseInt(radio.dataset.comparePrice);
+              if (comparePrice) {
+                const formattedComparePrice = this.formatMoney(comparePrice);
+                comparePriceElement.textContent = formattedComparePrice;
+                console.log('[BundleOffers] Updated compare price to:', formattedComparePrice);
+              }
             }
-            textElement.textContent = buttonText;
+          } else {
+            // Regular button - update entire text
+            // Store original text
+            if (!button.dataset.originalText) {
+              button.dataset.originalText = button.textContent.trim();
+            }
+            
+            // Find the text element inside the button
+            const textElement = button.querySelector('span') || 
+                               button.querySelector('.button-label') || 
+                               button;
+            
+            if (textElement) {
+              let buttonText = `Add to cart - ${formattedPrice}`;
+              if (hasFreeGift) {
+                buttonText += ' + FREE Gift';
+              }
+              textElement.textContent = buttonText;
+            }
           }
         }
       });
